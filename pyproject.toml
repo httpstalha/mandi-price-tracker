@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mandi-price-tracker"
+version = "0.1.0"
+description = "Offline mandi price tracker for Pakistani farmers and traders: crop price records per 40kg maund, unit conversion, trend and volatility analytics, from-scratch forecasting, best-mandi-to-sell recommendations after transport cost, price alerts, Roman Urdu summaries and CSV import/export, via FastAPI, Streamlit and CLI."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Talha Mazhar" }]
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "pydantic>=2.6",
+    "httpx>=0.27",
+    "streamlit>=1.33",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+mandi-price-tracker = "mandiprices.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
